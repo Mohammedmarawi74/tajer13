@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { SlideData } from '../types';
 import { IconRenderer } from './IconRenderer';
@@ -13,60 +12,93 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
   const slideIdClass = `slide-${safeId}`;
 
   return (
-    <div 
+    <div
       id={`slide-export-container-${data.id}`}
-      className={`poster-root ${slideIdClass}`} 
+      className={`poster-root ${slideIdClass}`}
       dir="rtl"
       style={{ backgroundColor: data.backgroundColor }}
     >
       <style>
         {`
           .${slideIdClass} .poster-headline { color: ${data.primaryColor}; }
-          .${slideIdClass} .poster-highlight { color: ${data.secondaryColor}; }
-          .${slideIdClass} .poster-subheader { color: ${data.primaryColor}; }
-          .${slideIdClass} .line-decorator { background-color: ${data.secondaryColor}; }
-          .${slideIdClass} .poster-point-icon { color: ${data.primaryColor}; }
+          .${slideIdClass} .poster-highlight { 
+            background: linear-gradient(135deg, ${data.primaryColor} 0%, ${data.secondaryColor} 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          }
+          .${slideIdClass} .poster-subheader { color: ${data.textColor}; }
+          .${slideIdClass} .line-decorator { 
+            background: linear-gradient(90deg, transparent 0%, ${data.secondaryColor} 50%, transparent 100%);
+          }
+          .${slideIdClass} .poster-point-icon { 
+            background: linear-gradient(135deg, ${data.primaryColor}15 0%, ${data.secondaryColor}15 100%);
+            color: ${data.primaryColor};
+          }
           .${slideIdClass} .poster-point-title { color: ${data.textColor}; }
           .${slideIdClass} .poster-logo-text { color: ${data.primaryColor}; }
-          .${slideIdClass} .poster-logo-bg { background-color: ${data.primaryColor}1A; }
+          .${slideIdClass} .poster-logo-bg { 
+            background: linear-gradient(135deg, ${data.primaryColor}20 0%, ${data.secondaryColor}20 100%);
+          }
           .${slideIdClass} .poster-logo-icon { color: ${data.primaryColor}; }
-          .${slideIdClass} .poster-top-brand-text { color: ${data.primaryColor}; }
-          ${data.customCss ? `.${slideIdClass} ${data.customCss}` : ''}
+          .${slideIdClass} .poster-top-brand-text { 
+            background: linear-gradient(135deg, ${data.primaryColor} 0%, ${data.charcoalBlack || '#0F172A'} 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+          }
+          .${slideIdClass} .poster-point::before {
+            background: linear-gradient(90deg, ${data.primaryColor}, ${data.secondaryColor});
+          }
+          .${slideIdClass} .poster-dot {
+            background-color: ${data.primaryColor};
+          }
+          ${data.customCss ? `.${slideIdClass} { ${data.customCss} }` : ''}
         `}
       </style>
 
-      {/* Custom Logo (Top Left) */}
+      {/* Custom Logo (Top Left) - Modern Pill Shape */}
       {data.logoUrl && (
         <div className="poster-custom-logo-wrapper">
-          <img 
-            src={data.logoUrl} 
-            alt="Logo" 
+          <img
+            src={data.logoUrl}
+            alt="Logo"
             crossOrigin="anonymous"
             className="poster-custom-logo-img"
           />
         </div>
       )}
 
-      {/* Arabic Brand (Top Left) */}
+      {/* Arabic Brand (Top Left) - Glassmorphism Badge */}
       <div className="poster-top-left-brand">
-         <span className="poster-top-brand-text">المستثمر</span>
+         <span className="poster-top-brand-text">التاجر</span>
       </div>
 
-      {/* English Brand (Top Right) */}
+      {/* English Brand (Top Right) - Glassmorphism Badge */}
       <div className="poster-top-right-brand">
-         <span className="poster-top-brand-subtext">al-investor</span>
+         <span className="poster-top-brand-subtext">Al-Tajer</span>
       </div>
 
-      {/* Top Decorative Lines */}
+      {/* Top Decorative Waves - Minimalist */}
       <div className="decorative-bg">
         <svg viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M0 50C100 0 300 100 400 50V0H0V50Z" fill={data.primaryColor}/>
-          <path d="M0 70C100 20 300 120 400 70" stroke={data.primaryColor} strokeWidth="0.5"/>
-          <path d="M0 90C100 40 300 140 400 90" stroke={data.primaryColor} strokeWidth="0.5"/>
+          <path 
+            d="M0 60C80 20 150 100 250 50C320 20 360 80 400 40V0H0V60Z" 
+            fill={data.primaryColor}
+            opacity="0.08"
+          />
+          <path 
+            d="M0 80C100 40 200 120 300 70C350 45 380 90 400 70" 
+            stroke={data.primaryColor} 
+            strokeWidth="1"
+            opacity="0.15"
+          />
+          <circle cx="350" cy="30" r="20" fill={data.secondaryColor} opacity="0.06" />
+          <circle cx="50" cy="40" r="15" fill={data.secondaryColor} opacity="0.06" />
         </svg>
       </div>
 
-      {/* Header Section */}
+      {/* Header Section - Modern Typography */}
       <div className="poster-header-container">
         <h1 className="poster-headline">
           {data.header}
@@ -74,7 +106,7 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
         <h2 className="poster-highlight">
           {data.highlightedHeader}
         </h2>
-        
+
         <div className="poster-subheader-wrapper">
           <div className="line-decorator"></div>
           <p className="poster-subheader">
@@ -84,12 +116,12 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
         </div>
       </div>
 
-      {/* Grid of Points */}
+      {/* Grid of Points - Modern Cards */}
       <div className="poster-points-grid">
         {data.points.map((point) => (
           <div key={point.id} className="poster-point">
             <div className="poster-point-icon">
-              <IconRenderer name={point.icon} size={28} />
+              <IconRenderer name={point.icon} size={26} />
             </div>
             <p className="poster-point-title">
               {point.title}
@@ -98,17 +130,17 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
         ))}
       </div>
 
-      {/* Footer Image & Logos */}
+      {/* Footer Image & Logos - Modern Design */}
       <div className="poster-footer">
         <div className="poster-image-container">
-          <img 
-            src={data.footerImage} 
-            alt="Context" 
+          <img
+            src={data.footerImage}
+            alt="Context"
             crossOrigin="anonymous"
             className="poster-footer-image"
           />
         </div>
-        
+
         <div className="poster-logo-bar">
           <div className="poster-brand-group">
              <div className="poster-logo-bg">

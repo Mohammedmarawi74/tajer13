@@ -25,23 +25,26 @@ import { generateCarouselContent } from './services/geminiService';
 import * as htmlToImage from 'html-to-image';
 
 const CSS_SNIPPETS = [
-  { name: 'ذهبي فاخر', code: '.poster-highlight { text-shadow: 0 4px 10px rgba(218,165,32,0.4); border: 2px solid #DAA520; padding: 10px; border-radius: 12px; }' },
-  { name: 'عنوان مفرغ', code: '.poster-headline { -webkit-text-stroke: 1px #006B3D; color: transparent; }' },
-  { name: 'حاوية زجاجية', code: '.poster-root { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%) !important; } .poster-point { background: rgba(255,255,255,0.4); backdrop-filter: blur(10px); }' },
-  { name: 'بدون نقش', code: '.decorative-bg { display: none; }' },
-  { name: 'صورة دائرية', code: '.poster-image-container { border-radius: 999px; width: 180px; height: 180px; margin: 0 auto; }' },
-  { name: 'تدرج ريترو', code: '.poster-root { background: #fff5e6 !important; } .poster-headline { color: #ff4d4d; } .poster-highlight { color: #2d5a27; }' }
+  { name: 'ذهبي فاخر', code: '.poster-highlight { text-shadow: 0 4px 10px rgba(218,165,32,0.4); } .poster-point { border: 1.5px solid #DAA520; }' },
+  { name: 'عنوان متدرج', code: '.poster-headline { background: linear-gradient(135deg, #2563EB 0%, #7C3AED 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }' },
+  { name: 'حاوية زجاجية', code: '.poster-root { background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%) !important; } .poster-point { background: rgba(255,255,255,0.6); backdrop-filter: blur(16px); }' },
+  { name: 'خلفية ناعمة', code: '.decorative-bg { opacity: 0.04; }' },
+  { name: 'صورة دائرية', code: '.poster-image-container { border-radius: 9999px; width: 200px; height: 200px; margin: 0 auto; border: 4px solid white; box-shadow: 0 20px 40px rgba(0,0,0,0.15); }' },
+  { name: 'تدرج دافئ', code: '.poster-root { background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%) !important; } .poster-highlight { background: linear-gradient(135deg, #EA580C 0%, #F59E0B 100%) !important; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }' },
+  { name: 'بطاقات بارزة', code: '.poster-point { box-shadow: 0 8px 32px rgba(37, 99, 235, 0.12); border: 1px solid rgba(37, 99, 235, 0.15); }' },
+  { name: 'ظلال ناعمة', code: '.poster-image-container { box-shadow: 0 20px 40px -10px rgba(0,0,0,0.2); } .poster-point { box-shadow: 0 4px 20px rgba(0,0,0,0.06); }' }
 ];
 
+// Al-Tajer Digital Modern Themes
 const PRESET_THEMES = [
-  { name: 'كحلي المستثمر', primary: '#0f172a', secondary: '#0ea5e9', bg: '#ffffff', text: '#1a1a1a', iconPrimary: '#0ea5e9', iconSecondary: '#0f172a' },
-  { name: 'الأحمر الصيني', primary: '#991b1b', secondary: '#f59e0b', bg: '#fffdf5', text: '#1a1a1a', iconPrimary: '#f59e0b', iconSecondary: '#991b1b' },
-  { name: 'سيان الابتكار', primary: '#0891b2', secondary: '#1e293b', bg: '#f0f9ff', text: '#1e293b', iconPrimary: '#1e293b', iconSecondary: '#0891b2' },
-  { name: 'فوشيا التحليل', primary: '#d946ef', secondary: '#3b82f6', bg: '#ffffff', text: '#1a1a1a', iconPrimary: '#3b82f6', iconSecondary: '#d946ef' },
-  { name: 'برتقالي الحركة', primary: '#ea580c', secondary: '#fbbf24', bg: '#fff7ed', text: '#431407', iconPrimary: '#fbbf24', iconSecondary: '#ea580c' },
-  { name: 'لايم النمو', primary: '#84cc16', secondary: '#0284c7', bg: '#f7fee7', text: '#14532d', iconPrimary: '#0284c7', iconSecondary: '#84cc16' },
-  { name: 'بنفسجي العمق', primary: '#7c3aed', secondary: '#2563eb', bg: '#ffffff', text: '#1e1b4b', iconPrimary: '#2563eb', iconSecondary: '#7c3aed' },
-  { name: 'الوضع الداكن', primary: '#14b8a6', secondary: '#0f172a', bg: '#0f172a', text: '#f1f5f9', iconPrimary: '#2dd4bf', iconSecondary: '#0f172a' }
+  { name: 'الأزرق الكهربائي', primary: '#2563EB', secondary: '#10B981', bg: '#FFFFFF', text: '#0F172A', iconPrimary: '#2563EB', iconSecondary: '#10B981' },
+  { name: 'البنفسجي الملكي', primary: '#7C3AED', secondary: '#2563EB', bg: '#F8FAFC', text: '#1E293B', iconPrimary: '#7C3AED', iconSecondary: '#2563EB' },
+  { name: 'الأخضر الزمردي', primary: '#059669', secondary: '#14B8A6', bg: '#FFFFFF', text: '#0F172A', iconPrimary: '#059669', iconSecondary: '#14B8A6' },
+  { name: 'البرتقالي الناري', primary: '#EA580C', secondary: '#F59E0B', bg: '#FFFBEB', text: '#1E293B', iconPrimary: '#EA580C', iconSecondary: '#F59E0B' },
+  { name: 'الأزرق الداكن', primary: '#1E40AF', secondary: '#3B82F6', bg: '#EFF6FF', text: '#1E293B', iconPrimary: '#1E40AF', iconSecondary: '#3B82F6' },
+  { name: 'الوردي العصري', primary: '#DB2777', secondary: '#8B5CF6', bg: '#FDF2F8', text: '#1E293B', iconPrimary: '#DB2777', iconSecondary: '#8B5CF6' },
+  { name: 'الرمادي الاحترافي', primary: '#374151', secondary: '#6B7280', bg: '#F9FAFB', text: '#111827', iconPrimary: '#374151', iconSecondary: '#6B7280' },
+  { name: 'الوضع الليلي', primary: '#2DD4BF', secondary: '#0F172A', bg: '#0F172A', text: '#F1F5F9', iconPrimary: '#2DD4BF', iconSecondary: '#0F172A' }
 ];
 
 const App: React.FC = () => {

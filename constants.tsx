@@ -1,18 +1,34 @@
-
 import React from 'react';
 
+// Al-Tajer Digital Modern Color Palette
 export const COLORS = {
-  primary: '#006B3D', // Reef Saudi Green
-  secondary: '#DAA520', // Golden Yellow
-  background: '#FFFFFF',
-  textDark: '#1a1a1a',
-  textLight: '#4a4a4a',
+  // Primary Colors
+  electricBlue: '#2563EB',
+  charcoalBlack: '#0F172A',
+  
+  // Backgrounds
+  white: '#FFFFFF',
+  lightGray: '#F8FAFC',
+  
+  // Text Colors
+  headline: '#0F172A',
+  bodyText: '#4B5563',
+  
+  // Accent Colors for Tags & Highlights
+  mintGreen: '#10B981',
+  softPurple: '#8B5CF6',
+  orangeAlert: '#F97316',
+  golden: '#DAA520',
+  
+  // Secondary
+  secondaryBlue: '#3B82F6',
 };
 
 export const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop";
 
 export const ICON_OPTIONS = [
-  'FileText', 'UserCheck', 'AlertCircle', 'Zap', 'Database', 'ShieldCheck', 'Globe', 'HelpCircle'
+  'FileText', 'UserCheck', 'AlertCircle', 'Zap', 'Database', 'ShieldCheck', 'Globe', 'HelpCircle',
+  'TrendingUp', 'Target', 'Award', 'CheckCircle', 'XCircle', 'Clock', 'Star', 'Heart'
 ];
 
 export const INITIAL_SLIDE: any = {
@@ -27,8 +43,8 @@ export const INITIAL_SLIDE: any = {
     { id: 'p4', icon: 'UserCheck', title: 'عدم تطابق بيانات المستفيد بما أفصح عنه' },
   ],
   footerImage: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?q=80&w=1000&auto=format&fit=crop',
-  primaryColor: '#006B3D',
-  secondaryColor: '#DAA520',
+  primaryColor: '#2563EB',
+  secondaryColor: '#10B981',
   backgroundColor: '#FFFFFF',
-  textColor: '#1a1a1a',
+  textColor: '#0F172A',
 };
