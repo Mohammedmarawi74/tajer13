@@ -69,16 +69,6 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
         </div>
       )}
 
-      {/* Arabic Brand (Top Left) - Glassmorphism Badge */}
-      <div className="poster-top-left-brand">
-         <span className="poster-top-brand-text">التاجر</span>
-      </div>
-
-      {/* English Brand (Top Right) - Glassmorphism Badge */}
-      <div className="poster-top-right-brand">
-         <span className="poster-top-brand-subtext">Al-Tajer</span>
-      </div>
-
       {/* Top Decorative Waves - Minimalist */}
       <div className="decorative-bg">
         <svg viewBox="0 0 400 150" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -108,11 +98,9 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
         </h2>
 
         <div className="poster-subheader-wrapper">
-          <div className="line-decorator"></div>
           <p className="poster-subheader">
             {data.subHeader}
           </p>
-          <div className="line-decorator"></div>
         </div>
       </div>
 
@@ -141,18 +129,9 @@ export const SlideCanvas: React.FC<SlideCanvasProps> = ({ data, onUpdate }) => {
           />
         </div>
 
-        <div className="poster-logo-bar">
-          <div className="poster-brand-group">
-             <div className="poster-logo-bg">
-                <IconRenderer name="Zap" size={14} className="poster-logo-icon" />
-             </div>
-             <span className="poster-logo-text">ريف Reef</span>
-          </div>
-          <div className="poster-decoration-dots">
-             <div className="poster-dot"></div>
-             <div className="poster-dot"></div>
-             <div className="poster-dot"></div>
-          </div>
+        <div className="poster-bottom-row">
+          <span className="footer-brand">منصة التاجر</span>
+          <span className="footer-link">dtajer.com</span>
         </div>
       </div>
     </div>
